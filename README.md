@@ -10,6 +10,27 @@ a file.
 The library is small on purpose. It knows which steps a database has already seen, it runs the
 rest in the order you gave them, and it writes down what it ran.
 
+1. [What you add to your application](#what-you-add-to-your-application)<br>
+   The one dependency, and the `MongoTemplate` your application needs.
+2. [A changeset bean](#a-changeset-bean)<br>
+   How a Spring bean holds migration steps as annotated methods.
+3. [When a step runs](#when-a-step-runs)<br>
+   At start-up, before the MongoDB repositories of the application are set up.
+4. [What the migration does to your connection](#what-the-migration-does-to-your-connection)<br>
+   Why the library asks for the journal while it migrates.
+5. [Where the promise stops](#where-the-promise-stops)<br>
+   Which writes of a step the journal covers, and which ones it does not.
+6. [How the order is decided](#how-the-order-is-decided)<br>
+   The `order` of `@DbChangeset` decides the order and also names the step.
+7. [What a step answers with](#what-a-step-answers-with)<br>
+   A MongoDB command which undoes the step, for a rollback.
+8. [Rolling back](#rolling-back)<br>
+   The two system properties which start a rollback on a development machine.
+9. [Telling the library which MongoDB it talks to](#telling-the-library-which-mongodb-it-talks-to)<br>
+   What changes when the database is Azure Cosmos DB.
+10. [Building](#building)<br>
+    How to build the library, and what it builds against.
+
 ## What you add to your application
 
 Add the dependency:
