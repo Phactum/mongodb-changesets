@@ -283,7 +283,8 @@ class a field for `changesets`, or drop `ignoreUnknownFields = false`, or publis
 mvn install
 ```
 
-Java 21 and Spring Boot 4 are what this builds against.
+From version 1.1 on, this builds against Java 21 and Spring Boot 4.2. Version 1.0 was built against
+Spring Boot 4.1.
 
 The tests talk to a real MongoDB in a container, so the build needs a Docker it can reach. What
 this library promises is what the database promises, so a stand-in would only test the stand-in.
